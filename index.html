@@ -1,0 +1,2276 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f294a">
+<title>Aplikasi Pegawai | E-Presensi Koperasi Werdi Guna Praja</title>
+<style>
+  :root {
+    --navy: #0f294a;
+    --navy-light: #1a3f6e;
+    --blue: #1e60b5;
+    --gold: #d4a017;
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --ink: #172334;
+    --muted: #5a6a80;
+    --line: #d6dfe9;
+    --green: #0d7a49;
+    --green-bg: #e7f6ef;
+    --red: #be2626;
+    --red-bg: #fdeaea;
+    --amber: #b06500;
+    --amber-bg: #fff5e3;
+    --purple: #6b21a8;
+    --purple-bg: #f3e8ff;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: 18px 16px 32px;
+    border-bottom: 4px solid var(--gold);
+    position: relative;
+  }
+  .gov-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .gov-emblem {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(212, 160, 23, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 16px;
+    color: #ffd666;
+    letter-spacing: 0.5px;
+  }
+  .gov-title-wrap .sub-gov {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ffd666;
+    font-weight: 700;
+  }
+  .gov-title-wrap h1 {
+    font-size: 18px;
+    margin: 2px 0;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .gov-title-wrap p {
+    margin: 0;
+    font-size: 12px;
+    color: #cbd8ea;
+  }
+
+  main {
+    max-width: 680px;
+    margin: -18px auto 48px;
+    padding: 0 14px;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--surface);
+    padding: 5px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(15, 41, 74, 0.08);
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    gap: 6px;
+  }
+  .tabs button {
+    border: 0;
+    padding: 11px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s ease;
+  }
+  .tabs button.active {
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(15, 41, 74, 0.2);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(15, 41, 74, 0.04);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .step-badge {
+    background: var(--navy);
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .clock-card {
+    background: linear-gradient(to right, #ffffff, #f7faff);
+    border-left: 4px solid var(--blue);
+  }
+  .clock-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .clock-time {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+    margin: 4px 0 2px;
+  }
+  .clock-date {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .shift-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .shift-box {
+    background: #f4f7fb;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .shift-box span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .shift-box strong {
+    font-size: 14px;
+    color: var(--navy);
+  }
+
+  .att-stat-box {
+    margin-top: 12px;
+    background: #f4f7fb;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .att-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .att-pct-big {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #dce5f0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 99px;
+    transition: width 0.4s ease, background-color 0.3s ease;
+  }
+  .att-sub-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  @media (max-width: 500px) {
+    .att-sub-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .att-sub-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 6px 8px;
+    text-align: center;
+  }
+  .att-sub-item small {
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .att-sub-item strong {
+    font-size: 13px;
+    color: var(--navy);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #e9eff7;
+    color: var(--navy);
+  }
+  .pill.good { background: var(--green-bg); color: var(--green); }
+  .pill.bad { background: var(--red-bg); color: var(--red); }
+  .pill.warn { background: var(--amber-bg); color: var(--amber); }
+  .pill.purple { background: var(--purple-bg); color: var(--purple); }
+
+  label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 12px 0 5px;
+  }
+  label:first-of-type { margin-top: 0; }
+  input, select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    font: inherit;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+  }
+
+  .radar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #f5f8fc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .radar-circle {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    border: 2px dashed #8fa7c7;
+    background: radial-gradient(circle, rgba(30,96,181,0.12) 0%, rgba(30,96,181,0.03) 70%);
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .radar-circle::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: var(--navy);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(15,41,74,0.2);
+  }
+  .radar-user {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--muted);
+    border: 2px solid #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  .radar-user.inside { background: var(--green); }
+  .radar-user.outside { background: var(--red); }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .metric-item {
+    background: #f7f9fc;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+  .metric-item small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .metric-item strong {
+    font-size: 13.5px;
+    color: var(--navy);
+  }
+
+  .scanner-box {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    margin: 10px auto 0;
+    aspect-ratio: 3 / 4;
+    background: #0d1623;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .scanner-box video, .scanner-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .scanner-box video {
+    transform: scaleX(-1);
+  }
+  .face-guide {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .face-oval {
+    width: 58%;
+    height: 54%;
+    border: 2.5px dashed rgba(255, 255, 255, 0.85);
+    border-radius: 50% 50% 46% 46%;
+    box-shadow: 0 0 0 999px rgba(9, 20, 36, 0.45);
+    position: relative;
+    overflow: hidden;
+  }
+  .scan-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #38bdf8, #4ade80, #38bdf8, transparent);
+    box-shadow: 0 0 12px #38bdf8;
+    animation: scanMove 2.4s ease-in-out infinite;
+  }
+  @keyframes scanMove {
+    0% { top: 5%; opacity: 0.4; }
+    50% { top: 92%; opacity: 1; }
+    100% { top: 5%; opacity: 0.4; }
+  }
+  .liveness-banner {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    background: rgba(15, 41, 74, 0.92);
+    border: 1.5px solid #ffd666;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+  .liveness-banner small {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #ffd666;
+    font-weight: 700;
+  }
+  .liveness-banner strong {
+    font-size: 13px;
+    display: block;
+    margin-top: 2px;
+  }
+  .face-hint {
+    position: absolute;
+    bottom: 14px;
+    background: rgba(15, 41, 74, 0.88);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .cam-placeholder {
+    text-align: center;
+    color: #9fb2ca;
+    padding: 20px;
+  }
+
+  .access-denied-box {
+    background: var(--red-bg);
+    border: 2px solid var(--red);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    color: var(--red);
+  }
+  .access-denied-box h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .access-denied-box p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .face-match-meter {
+    margin-top: 8px;
+    background: #f4f7fb;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+  .face-match-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+
+  .doc-upload-box {
+    border: 2px dashed #9fb5d1;
+    background: #f7faff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .doc-upload-box:hover {
+    border-color: var(--blue);
+    background: #eef4fc;
+  }
+  .doc-preview-img {
+    max-width: 100%;
+    max-height: 240px;
+    border-radius: 10px;
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    object-fit: contain;
+  }
+
+  .sec-badge-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .sec-chip {
+    font-size: 11px;
+    background: #eef4fb;
+    color: var(--navy);
+    border: 1px solid #cddbee;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .sec-chip.active {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: #b7e4cf;
+  }
+
+  button.btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font: 700 13.5px inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: opacity 0.15s, transform 0.1s;
+    width: 100%;
+  }
+  button.btn:active { transform: scale(0.99); }
+  button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-soft { background: #e8eff8; color: var(--navy); }
+  .btn-in { background: var(--green); color: #fff; font-size: 14.5px; padding: 14px; }
+  .btn-out { background: #b84a14; color: #fff; font-size: 14.5px; padding: 14px; }
+
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .notice {
+    font-size: 12.5px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #eef4fb;
+    color: var(--navy);
+    border-left: 3.5px solid var(--blue);
+  }
+  .notice.good { background: var(--green-bg); color: var(--green); border-left-color: var(--green); }
+  .notice.error { background: var(--red-bg); color: var(--red); border-left-color: var(--red); }
+  .notice.warn { background: var(--amber-bg); color: var(--amber); border-left-color: var(--amber); }
+
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 520px) {
+    .checklist { grid-template-columns: repeat(2, 1fr); }
+  }
+  .chk-item {
+    font-size: 11px;
+    padding: 7px 6px;
+    border-radius: 8px;
+    background: #f3f5f8;
+    color: var(--muted);
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid var(--line);
+  }
+  .chk-item.ok {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: #b7e4cf;
+  }
+
+  .hist-item {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .hist-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .hist-thumb {
+    width: 50px;
+    height: 62px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #e5ebf2;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .hist-info { flex: 1; min-width: 0; }
+  .hist-title { font-weight: 700; color: var(--navy); font-size: 13.5px; }
+  .hist-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .hidden { display: none !important; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 18, 32, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 420px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .modal-card img { width: 100%; display: block; max-height: 72vh; object-fit: contain; background: #000; }
+  .modal-foot { padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11.5px;
+    padding: 8px 16px 28px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="gov-brand">
+    <div class="gov-emblem">KWGP</div>
+    <div class="gov-title-wrap">
+      <div class="sub-gov">Aplikasi Presensi Resmi Pegawai</div>
+      <h1>Koperasi Werdi Guna Praja</h1>
+      <p>Akses Semua Pegawai • Verifikasi Wajah per Akun, Izin/Sakit &amp; Radius Kantor</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button type="button" id="tabStaff" class="active" onclick="showTab('staff')">Presensi Harian</button>
+    <button type="button" id="tabLeave" onclick="showTab('leave')">Pengajuan Izin &amp; Sakit</button>
+  </div>
+
+  <!-- TAB 1: PRESENSI HARIAN PEGAWAI -->
+  <section id="staff">
+    <!-- Status Koneksi ke Panel Admin -->
+    <div class="card" style="padding:12px 14px;border-left:4px solid var(--gold)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div style="flex:1;min-width:180px">
+          <div style="font-size:12px;font-weight:700;color:var(--navy)">Koneksi ke Panel Admin Kantor</div>
+          <div id="pegSyncDesc" style="font-size:11.5px;color:var(--muted)">Belum terhubung ke server admin (Mode Lokal).</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="pill warn" id="pegSyncPill">Lokal</span>
+          <button type="button" onclick="toggleConnectBox()" style="border:1px solid var(--line);background:#f4f7fb;color:var(--navy);padding:6px 11px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;">Hubungkan</button>
+        </div>
+      </div>
+
+      <div id="connectInputBox" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+        <label for="serverCodeInput" style="font-size:12px;margin-bottom:4px">Tempel Kode Koneksi (KWGP-...) atau URL Server dari Admin:</label>
+        <div style="display:flex;gap:6px">
+          <input id="serverCodeInput" type="text" placeholder="Contoh: KWGP-aHR0cHM6Ly9..." style="padding:9px 10px;font-size:12.5px">
+          <button type="button" onclick="applyServerCodeFromBox()" class="btn btn-navy" style="width:auto;padding:9px 14px;font-size:12.5px">Simpan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kartu Waktu & Jadwal -->
+    <div class="card clock-card">
+      <div class="clock-top">
+        <span class="pill" id="gpsPill">GPS: Belum Diperiksa</span>
+        <span class="pill" id="radiusBadge">Batas Radius: 10 m</span>
+      </div>
+      <div class="clock-time" id="clock">--:--:--</div>
+      <div class="clock-date" id="today">Memuat kalender WITA...</div>
+      <div class="shift-grid">
+        <div class="shift-box">
+          <span>Jam Masuk Kerja</span>
+          <strong id="shiftInDisplay">07:30 WITA</strong>
+        </div>
+        <div class="shift-box">
+          <span>Jam Pulang Kerja</span>
+          <strong id="shiftOutDisplay">12:30 WITA</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Langkah 1: Identitas Pegawai & Statistik Kehadiran -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step-badge">1</span> Identitas Pegawai &amp; Kehadiran</div>
+        <span class="pill good" id="deviceBindBadge">Mode Multi-Pegawai Aktif</span>
+      </div>
+      <label for="employee">Nama Lengkap Pegawai (Bebas Dipilih Semua Pegawai)</label>
+      <select id="employee">
+        <option value="">-- Pilih Nama Pegawai --</option>
+      </select>
+
+      <label for="pin">PIN Pribadi Pegawai (4–6 Digit Angka)</label>
+      <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan 4-6 digit PIN pribadi Anda">
+      <div id="pinHint" style="font-size:11.5px;color:var(--muted);margin-top:5px">Pilih nama pegawai mana saja untuk mulai presensi.</div>
+
+      <div id="empAttendanceCard" class="att-stat-box hidden">
+        <div class="att-stat-top">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:var(--navy);text-transform:uppercase">Persentase Kehadiran Bulan Ini</div>
+            <div style="font-size:11.5px;color:var(--muted)" id="empMonthLabel">Periode Berjalan</div>
+          </div>
+          <div class="att-pct-big" id="empPctValue">0%</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="empPctBar" style="width:0%"></div>
+        </div>
+        <div class="att-sub-grid">
+          <div class="att-sub-item">
+            <small>Hadir / Target</small>
+            <strong id="empDaysRatio">0 / 22</strong>
+          </div>
+          <div class="att-sub-item">
+            <small>Tepat Waktu</small>
+            <strong id="empOnTimeCount" style="color:var(--green)">0 hari</strong>
+          </div>
+          <div class="att-sub-item">
+            <small>Terlambat</small>
+            <strong id="empLateCount" style="color:var(--amber)">0 hari</strong>
+          </div>
+          <div class="att-sub-item">
+            <small>Izin / Sakit</small>
+            <strong id="empLeaveCount" style="color:var(--purple)">0 hari</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Langkah 2: Verifikasi Jarak & Radius GPS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step-badge">2</span> Verifikasi Jarak Radius Lokasi</div>
+        <button type="button" id="autoTrackBtn" onclick="toggleAutoTrack()" style="border:1px solid var(--line);background:#f4f7fb;color:var(--navy);padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;">Auto-Cek: OFF</button>
+      </div>
+
+      <div class="radar-wrap">
+        <div class="radar-circle" title="Titik Pusat Kantor">
+          <div class="radar-user" id="radarDot"></div>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:700;color:var(--navy);font-size:13.5px" id="locStatusTitle">Menunggu Pemeriksaan GPS</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px" id="locCoordText">Koordinat Anda: -</div>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-item">
+          <small>Jarak ke Kantor</small>
+          <strong id="distance">- m</strong>
+        </div>
+        <div class="metric-item">
+          <small>Batas Radius</small>
+          <strong id="maxRadiusDisplay">10 m</strong>
+        </div>
+        <div class="metric-item">
+          <small>Akurasi GPS</small>
+          <strong id="accuracyDisplay">- m</strong>
+        </div>
+      </div>
+
+      <div id="locMsg" class="notice">Tekan tombol di bawah untuk memindai posisi GPS Anda terhadap titik kantor Koperasi Werdi Guna Praja.</div>
+      <button type="button" class="btn btn-primary" style="margin-top:10px" onclick="checkLocation()">Periksa Jarak &amp; Radius Lokasi</button>
+    </div>
+
+    <!-- Langkah 3: Scan Foto Wajah Langsung -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step-badge">3</span> Scan Wajah Langsung (Live Biometrik)</div>
+        <span class="pill" id="camPill">Belum Scan</span>
+      </div>
+
+      <div id="accessDeniedBanner" class="access-denied-box hidden">
+        <h4>🚫 AKSES DITOLAK — WAJAH TIDAK SESUAI PROFIL PEGAWAI TERPILIH</h4>
+        <p id="accessDeniedReason">Wajah yang dipindai tidak cocok dengan profil biometrik pegawai yang sedang dipilih. Pilih nama pegawai yang sesuai atau ulangi scan wajah.</p>
+      </div>
+
+      <div class="notice" style="margin-bottom:10px">
+        Aplikasi ini dapat dipakai oleh <strong>semua pegawai</strong>. Setiap nama pegawai memiliki <strong>PIN</strong> dan <strong>profil biometrik wajahnya sendiri</strong> agar presensi tiap orang tercatat sesuai identitasnya.
+      </div>
+
+      <div id="faceProfileStatusBox" class="face-match-meter">
+        <div class="face-match-top">
+          <span>Status Profil Biometrik Wajah</span>
+          <span id="faceProfileBadge" class="pill warn">Belum Dipilih</span>
+        </div>
+        <div id="faceProfileDesc" style="color:var(--muted)">Pilih nama pegawai dan masukkan PIN untuk memeriksa profil biometrik wajah.</div>
+      </div>
+
+      <div class="scanner-box" id="scannerBox">
+        <div class="cam-placeholder" id="camPlaceholder">
+          <div style="font-size:32px;margin-bottom:6px">🛡️</div>
+          <div style="font-weight:700;color:#fff;margin-bottom:4px">Pemindai Wajah Biometrik Langsung</div>
+          <div style="font-size:12px">Pilih nama pegawai dan isi PIN terlebih dahulu, lalu buka kamera depan untuk verifikasi wajah langsung.</div>
+        </div>
+        <video id="video" class="hidden" autoplay playsinline muted></video>
+        <img id="photoPreview" class="hidden" alt="Hasil Scan Wajah">
+        <div class="face-guide hidden" id="faceGuide">
+          <div class="liveness-banner">
+            <small>Instruksi Verifikasi Langsung (Kode: <span id="challengeCodeDisplay">----</span>)</small>
+            <strong id="livenessInstruction">Hadap lurus ke kamera &amp; tersenyum</strong>
+          </div>
+          <div class="face-oval">
+            <div class="scan-line"></div>
+          </div>
+          <div class="face-hint" id="faceDetectStatus">Mendeteksi wajah di dalam bingkai...</div>
+        </div>
+      </div>
+
+      <canvas id="canvas" class="hidden"></canvas>
+      <canvas id="detectCanvas" class="hidden"></canvas>
+
+      <div class="btn-row" id="camControlsStart" style="grid-template-columns:1fr">
+        <button type="button" class="btn btn-navy" onclick="startCamera()">Buka Kamera Pemindai Wajah Langsung</button>
+      </div>
+
+      <div class="btn-row hidden" id="camControlsLive">
+        <button type="button" id="captureBtn" class="btn btn-in" onclick="captureFace()">Verifikasi &amp; Ambil Foto</button>
+        <button type="button" class="btn btn-soft" onclick="stopCamera()">Tutup Kamera</button>
+      </div>
+
+      <div class="btn-row hidden" id="camControlsRetake">
+        <button type="button" class="btn btn-soft" onclick="retakePhoto()">Ulangi Scan Wajah</button>
+        <button type="button" class="btn btn-soft" onclick="previewCurrentPhoto()">Lihat Stempel Foto</button>
+      </div>
+
+      <div class="sec-badge-bar">
+        <span class="sec-chip active">✓ Semua Pegawai Bisa Akses</span>
+        <span class="sec-chip active">✓ Kode Gestur Acak</span>
+        <span class="sec-chip active">✓ Profil Wajah per Pegawai</span>
+        <span class="sec-chip active" id="expiryChip">⏱ Masa Berlaku Scan: 60 dtk</span>
+      </div>
+    </div>
+
+    <!-- Langkah 4: Konfirmasi Kirim Presensi -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step-badge">4</span> Konfirmasi Kehadiran</div>
+      </div>
+
+      <div class="checklist">
+        <div class="chk-item" id="chkName">1. Nama Dipilih</div>
+        <div class="chk-item" id="chkPin">2. PIN Pribadi</div>
+        <div class="chk-item" id="chkLoc">3. Dalam Radius</div>
+        <div class="chk-item" id="chkFace">4. Scan Wajah</div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="inBtn" class="btn btn-in" onclick="record('Masuk')" disabled>Presensi Masuk</button>
+        <button type="button" id="outBtn" class="btn btn-out" onclick="record('Pulang')" disabled>Presensi Pulang</button>
+      </div>
+    </div>
+
+    <!-- Riwayat Presensi Pegawai -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Riwayat Presensi Pegawai Terpilih</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" onclick="confirmResetFromStart()" style="border:1px solid #f3c4c4;background:var(--red-bg);color:var(--red);padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;">↺ Ulang dari Awal</button>
+          <button type="button" onclick="exportMyCSV()" style="border:1px solid var(--line);background:#f4f7fb;color:var(--navy);padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;">Unduh Rekap</button>
+        </div>
+      </div>
+      <div id="myHistory" style="font-size:13px;color:var(--muted)">Pilih nama pegawai untuk melihat riwayat presensi.</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PENGAJUAN IZIN & SAKIT -->
+  <section id="leave" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step-badge">+</span> Formulir Pengajuan Izin / Sakit</div>
+        <span class="pill purple">Bebas Radius Kantor</span>
+      </div>
+
+      <div class="notice" style="margin-bottom:12px">
+        Semua pegawai dapat mengajukan permohonan <strong>Sakit</strong>, <strong>Izin Keperluan Pribadi/Keluarga</strong>, <strong>Dinas Luar</strong>, atau <strong>Cuti</strong> dari lokasi mana pun disertai bukti foto surat keterangan dokter atau surat izin.
+      </div>
+
+      <label for="leaveEmployee">Nama Lengkap Pegawai</label>
+      <select id="leaveEmployee">
+        <option value="">-- Pilih Nama Pegawai --</option>
+      </select>
+
+      <label for="leavePin">PIN Pribadi Pegawai</label>
+      <input id="leavePin" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan 4-6 digit PIN pribadi Anda">
+      <div id="leavePinHint" style="font-size:11.5px;color:var(--muted);margin-top:4px">Pilih nama pegawai untuk verifikasi PIN.</div>
+
+      <label for="leaveType">Jenis Ketidakhadiran</label>
+      <select id="leaveType">
+        <option value="Sakit">Sakit (Dengan / Tanpa Surat Dokter)</option>
+        <option value="Izin">Izin Keperluan Pribadi / Keluarga</option>
+        <option value="Dinas Luar">Dinas Luar / Tugas Lapangan</option>
+        <option value="Cuti">Cuti Tahunan / Cuti Khusus</option>
+      </select>
+
+      <div class="grid-2" style="margin-top:10px">
+        <div>
+          <label>Tanggal Mulai</label>
+          <input id="leaveStart" type="date">
+        </div>
+        <div>
+          <label>Tanggal Selesai</label>
+          <input id="leaveEnd" type="date">
+        </div>
+      </div>
+
+      <label for="leaveReason">Alasan / Keterangan Lengkap</label>
+      <textarea id="leaveReason" rows="3" placeholder="Contoh: Demam tinggi dan harus istirahat sesuai saran dokter Puskesmas..."></textarea>
+
+      <label>Unggah Foto Surat Keterangan Dokter / Bukti Izin</label>
+      <div class="doc-upload-box" onclick="$('leaveProofInput').click()">
+        <div style="font-size:26px;margin-bottom:4px">📄</div>
+        <div style="font-weight:700;color:var(--navy);font-size:13px">Ketuk untuk Ambil Foto / Pilih Bukti Surat</div>
+        <div style="font-size:11.5px;color:var(--muted)">Format JPG/PNG (Surat Dokter, Resep Obat, atau Surat Izin Tertulis)</div>
+        <img id="leaveProofPreview" class="doc-preview-img hidden" alt="Preview Bukti Izin">
+      </div>
+      <input id="leaveProofInput" type="file" accept="image/*" class="hidden" onchange="handleLeaveProof(event)">
+
+      <button type="button" class="btn btn-navy" style="margin-top:14px" onclick="submitLeave()">Kirim Pengajuan Izin / Sakit</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Status &amp; Riwayat Pengajuan Izin / Sakit Pegawai Terpilih</div>
+        <button type="button" onclick="syncEmployeeFromServer(true)" style="border:1px solid var(--line);background:#f4f7fb;color:var(--navy);padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;">Cek Status Admin</button>
+      </div>
+      <div id="myLeaveHistory" style="font-size:13px;color:var(--muted)">Pilih nama pegawai untuk melihat status pengajuan izin/sakit.</div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Preview Foto Watermark / Surat Dokter -->
+<div id="photoModal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card">
+    <img id="modalImg" src="" alt="Bukti Presensi">
+    <div class="modal-foot">
+      <span id="modalCaption" style="font-size:12px;color:var(--muted);font-weight:600">Bukti Lampiran</span>
+      <button type="button" class="btn btn-navy" style="width:auto;padding:8px 14px" onclick="closeModal()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Aplikasi Pegawai E-Presensi • Koperasi Werdi Guna Praja<br>
+  Akses Seluruh Pegawai • Biometrik Wajah per Pegawai, Geofencing Radius 10m &amp; Pengajuan Izin/Sakit.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const DEFAULT_OFFICE_CONFIG = {
+  lat: -8.446158,
+  lon: 115.612645,
+  radius: 10,
+  workDays: 22,
+  shiftIn: '07:30',
+  shiftOut: '12:30'
+};
+
+const DEFAULT_EMPLOYEE_LIST = [
+  "I Komang Arta Negara, SE.M.Pd.H",
+  "Ni Made Sukasni, SE",
+  "I Ketut Astika, S.Pd",
+  "I Ketut Juliantara",
+  "Ni Kadek Antari",
+  "Ni Luh Ayu Desi Karmayanti",
+  "Ni Putu Wulan Damayanti",
+  "Ayu Putu Juni Antari, S.Bns",
+  "Nyoman Deni Aditya Aswin, SE",
+  "I Putu Wisnu Wiguna Yasa"
+];
+
+function getOfficeConfig() { return get('kwgp_settings', DEFAULT_OFFICE_CONFIG); }
+function getEmployeeList() { return get('kwgp_names', DEFAULT_EMPLOYEE_LIST); }
+function getServerUrl() { return get('kwgp_cloud_url', ''); }
+
+let currentLoc = null;
+let capturedPhotoData = null;
+let capturedAtMs = 0;
+let leaveProofData = null;
+let currentChallenge = { code: '', text: '' };
+let videoStream = null;
+let autoTrackTimer = null;
+let scanExpiryTimer = null;
+let faceDetectTimer = null;
+let faceBlockedForCurrentSession = false;
+
+function records() { return get('kwgp_records', []); }
+function leaves() { return get('kwgp_leaves', []); }
+function pins() { return get('kwgp_pins', {}); }
+function faceprints() { return get('kwgp_faceprints', {}); }
+function deviceId() {
+  let id = get('kwgp_device_id', null);
+  if (!id) {
+    id = 'DEV-' + Math.random().toString(36).substring(2, 7).toUpperCase() + '-' + Date.now().toString(36).slice(-4).toUpperCase();
+    put('kwgp_device_id', id);
+  }
+  return id;
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+/* =========================================================
+   SINKRONISASI REAL-TIME DENGAN PANEL ADMIN
+   ========================================================= */
+function parseServerCode(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (s.startsWith('KWGP-')) {
+    try { return atob(s.slice(5).trim()); } catch { return ''; }
+  }
+  if (s.startsWith('http://') || s.startsWith('https://')) return s;
+  try {
+    const decoded = atob(s);
+    if (decoded.startsWith('http')) return decoded;
+  } catch {}
+  return '';
+}
+
+function checkUrlServerParam() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const srv = params.get('server');
+    if (srv) {
+      const decoded = parseServerCode(srv);
+      if (decoded) put('kwgp_cloud_url', decoded);
+    }
+  } catch {}
+}
+
+function toggleConnectBox() {
+  const box = $('connectInputBox');
+  box.classList.toggle('hidden');
+  if (!box.classList.contains('hidden')) {
+    const current = getServerUrl();
+    if (current) $('serverCodeInput').value = 'KWGP-' + btoa(current);
+    $('serverCodeInput').focus();
+  }
+}
+
+async function applyServerCodeFromBox() {
+  const raw = $('serverCodeInput').value.trim();
+  const parsed = parseServerCode(raw);
+  if (!parsed) {
+    alert('Kode koneksi atau URL tidak valid. Pastikan Anda menempelkan kode KWGP-... atau URL server dengan benar dari Admin.');
+    return;
+  }
+  put('kwgp_cloud_url', parsed);
+  $('connectInputBox').classList.add('hidden');
+  await syncEmployeeFromServer(true);
+}
+
+const SYNC_QUEUE_KEY = 'kwgp_sync_queue_v1';
+
+function getSyncQueue() { return get(SYNC_QUEUE_KEY, []); }
+function setSyncQueue(q) { put(SYNC_QUEUE_KEY, q); }
+
+function enqueueServerPayload(payload) {
+  const queue = getSyncQueue();
+  const itemId = payload?.data?.id || payload?.id || (Date.now() + '-' + Math.random().toString(36).slice(2, 7));
+  if (!queue.some(x => x._qid === itemId)) {
+    queue.push({ _qid: itemId, payload, tries: 0 });
+    setSyncQueue(queue);
+  }
+}
+
+async function flushSyncQueue() {
+  const url = getServerUrl();
+  const queue = getSyncQueue();
+  if (!url || !queue.length) return;
+
+  const remaining = [];
+  for (const item of queue) {
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(item.payload)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    } catch {
+      if (item.tries < 20) remaining.push({ ...item, tries: item.tries + 1 });
+    }
+  }
+  setSyncQueue(remaining);
+}
+
+async function postToAdminServer(payload) {
+  enqueueServerPayload(payload);
+  await flushSyncQueue();
+  setTimeout(() => syncEmployeeFromServer(false), 800);
+  return { ok: true };
+}
+
+
+function resetEmployeeAttendanceFromStart(options = {}) {
+  const { scope = 'all', month = '', leaveIds = [], notifyAdmin = false } = options;
+
+  let nextRecords = records();
+  let nextLeaves = leaves();
+
+  if (scope === 'month' && month) {
+    nextRecords = nextRecords.filter(r => {
+      const p = r.iso ? getWitaParts(new Date(r.iso)) : null;
+      const mk = p ? p.monthKey : '';
+      if (mk) return mk !== month;
+      const raw = String(r.local || '');
+      return !raw.includes(month);
+    });
+    if (Array.isArray(leaveIds) && leaveIds.length) {
+      const idSet = new Set(leaveIds.map(String));
+      nextLeaves = nextLeaves.filter(l => !idSet.has(String(l.id)));
+    }
+  } else if (scope === 'leaves') {
+    nextLeaves = [];
+    nextRecords = nextRecords.filter(r => !r.leaveId);
+  } else {
+    // Reset total: mulai presensi, izin/sakit, dan profil wajah dari awal
+    nextRecords = [];
+    nextLeaves = [];
+    put('kwgp_faceprints', {});
+  }
+
+  put('kwgp_records', nextRecords);
+  put('kwgp_leaves', nextLeaves);
+
+  // Bersihkan status scan wajah aktif & lokasi agar memulai sesi presensi baru dari awal
+  stopCamera();
+  clearInterval(scanExpiryTimer);
+  capturedPhotoData = null;
+  capturedAtMs = 0;
+  faceBlockedForCurrentSession = false;
+  currentLoc = null;
+
+  if ($('gpsPill')) {
+    $('gpsPill').textContent = 'GPS: Belum Diperiksa';
+    $('gpsPill').className = 'pill';
+  }
+  if ($('locStatusTitle')) $('locStatusTitle').textContent = 'Menunggu Pemeriksaan GPS';
+  if ($('locCoordText')) $('locCoordText').textContent = 'Koordinat Anda: -';
+  if ($('distance')) $('distance').textContent = '- m';
+  if ($('accuracyDisplay')) $('accuracyDisplay').textContent = '- m';
+  if ($('locMsg')) {
+    $('locMsg').textContent = 'Data presensi telah direset. Silakan periksa jarak & radius lokasi untuk mulai presensi dari awal.';
+    $('locMsg').className = 'notice warn';
+  }
+
+  if ($('accessDeniedBanner')) $('accessDeniedBanner').classList.add('hidden');
+  if ($('photoPreview')) $('photoPreview').classList.add('hidden');
+  if ($('camControlsRetake')) $('camControlsRetake').classList.add('hidden');
+  if ($('camPlaceholder')) $('camPlaceholder').classList.remove('hidden');
+  if ($('camControlsStart')) $('camControlsStart').classList.remove('hidden');
+  if ($('camPill')) {
+    $('camPill').textContent = 'Belum Scan';
+    $('camPill').className = 'pill';
+  }
+  if ($('expiryChip')) $('expiryChip').textContent = '⏱ Masa Berlaku Scan: 60 dtk';
+
+  checkEmployeeAndPin();
+  updateFaceProfileUI();
+  updateValidationState();
+  renderEmployeeAttendanceCard();
+  renderHistory();
+  renderMyLeaveHistory();
+
+  if (notifyAdmin) {
+    postToAdminServer({
+      action: scope === 'leaves' ? 'reset_leaves' : 'reset_records',
+      scope,
+      month
+    });
+  }
+}
+
+function applyAdminResetDirective(data) {
+  if (!data || typeof data !== 'object') return;
+  const resetInfo = data.reset || data.resetDirective || null;
+  const resetToken = (resetInfo && resetInfo.token) || data.resetToken || data.resetId || '';
+  const lastSeenToken = get('kwgp_last_admin_reset_token', '');
+
+  if (resetToken && resetToken !== lastSeenToken) {
+    put('kwgp_last_admin_reset_token', resetToken);
+    const scope = (resetInfo && resetInfo.scope) || data.resetScope || 'all';
+    const month = (resetInfo && resetInfo.month) || data.resetMonth || '';
+    const leaveIds = (resetInfo && resetInfo.leaveIds) || data.deletedLeaveIds || [];
+    resetEmployeeAttendanceFromStart({ scope, month, leaveIds, notifyAdmin: false });
+    return true;
+  }
+
+  // Jika server mengembalikan daftar records/leaves kosong secara eksplisit setelah pernah ada data
+  if (Array.isArray(data.records) && data.records.length === 0 && data.recordsReset === true) {
+    resetEmployeeAttendanceFromStart({ scope: 'all', notifyAdmin: false });
+    return true;
+  }
+  return false;
+}
+
+async function syncEmployeeFromServer(showNotice) {
+  const url = getServerUrl();
+  if (!url) {
+    $('pegSyncPill').textContent = 'Lokal';
+    $('pegSyncPill').className = 'pill warn';
+    $('pegSyncDesc').textContent = 'Belum terhubung ke server admin. Klik "Hubungkan" & tempel kode dari Admin.';
+    return;
+  }
+  $('pegSyncPill').textContent = 'Menyinkronkan...';
+  $('pegSyncPill').className = 'pill warn';
+  try {
+    await flushSyncQueue();
+    const res = await fetch(url + '?action=all&t=' + Date.now());
+    const data = await res.json();
+    if (data && data.ok) {
+      if (data.settings && data.settings.settings) put('kwgp_settings', data.settings.settings);
+      if (data.pins && typeof data.pins === 'object') {
+        put('kwgp_pins', data.pins);
+      }
+      if (data.pinResets && typeof data.pinResets === 'object') {
+        const owner = get('kwgp_device_owner', null);
+        Object.entries(data.pinResets).forEach(([emp, info]) => {
+          if (info && info.unlockDevice && owner === emp) {
+            put('kwgp_device_owner', null);
+          }
+        });
+      }
+      applyAdminResetDirective(data);
+      if (data.settings && Array.isArray(data.settings.names) && data.settings.names.length) {
+        put('kwgp_names', data.settings.names);
+      }
+      if (Array.isArray(data.leaves)) {
+        const localLeaves = leaves();
+        const serverMap = {};
+        data.leaves.forEach(sl => { serverMap[sl.id] = sl; });
+        const merged = localLeaves.map(ll => serverMap[ll.id] ? { ...ll, status: serverMap[ll.id].status } : ll);
+        put('kwgp_leaves', merged);
+      }
+      const nowStr = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Makassar' });
+      $('pegSyncPill').textContent = 'Terhubung Admin';
+      $('pegSyncPill').className = 'pill good';
+      $('pegSyncDesc').textContent = `Tersinkron dengan Panel Admin Kantor (${nowStr} WITA).`;
+      renderNames();
+      renderMyLeaveHistory();
+      if (showNotice) alert('Berhasil terhubung ke Panel Admin Koperasi Werdi Guna Praja!');
+    }
+  } catch (e) {
+    $('pegSyncPill').textContent = 'Offline';
+    $('pegSyncPill').className = 'pill bad';
+    $('pegSyncDesc').textContent = 'Gagal terhubung ke server admin. Periksa koneksi internet Anda.';
+  }
+}
+
+/* =========================================================
+   MESIN VERIFIKASI BIOMETRIK WAJAH PER PEGAWAI
+   ========================================================= */
+function triggerAccessDenied(reasonText, lockCameraNow = true) {
+  faceBlockedForCurrentSession = true;
+  capturedPhotoData = null;
+  clearInterval(scanExpiryTimer);
+  $('photoPreview').classList.add('hidden');
+  $('camControlsRetake').classList.add('hidden');
+  $('camPlaceholder').classList.remove('hidden');
+  $('camControlsStart').classList.remove('hidden');
+  $('camPill').textContent = 'TIDAK COCOK';
+  $('camPill').className = 'pill bad';
+
+  $('accessDeniedReason').textContent = reasonText;
+  $('accessDeniedBanner').classList.remove('hidden');
+
+  if (lockCameraNow) {
+    stopCamera();
+  }
+  updateValidationState();
+  alert('VERIFIKASI WAJAH GAGAL!\n\n' + reasonText);
+}
+
+function clearAccessDenied() {
+  faceBlockedForCurrentSession = false;
+  $('accessDeniedBanner').classList.add('hidden');
+}
+
+function updateFaceProfileUI() {
+  const emp = $('employee').value;
+  const badge = $('faceProfileBadge');
+  const desc = $('faceProfileDesc');
+  const fpMap = faceprints();
+
+  if (!emp) {
+    badge.textContent = 'Belum Dipilih';
+    badge.className = 'pill warn';
+    desc.textContent = 'Pilih nama pegawai dan masukkan PIN untuk memeriksa profil biometrik wajah.';
+    return;
+  }
+
+  if (fpMap[emp]) {
+    badge.textContent = 'Profil Wajah Tersimpan';
+    badge.className = 'pill good';
+    desc.textContent = `Wajah untuk "${emp}" sudah terdaftar pada akun ini. Pastikan wajah yang dipindai sesuai dengan "${emp}".`;
+  } else {
+    badge.textContent = 'Registrasi Wajah Baru';
+    badge.className = 'pill warn';
+    desc.textContent = `Wajah "${emp}" belum terekam. Scan wajah pertama akan menyimpan profil biometrik wajah "${emp}".`;
+  }
+}
+
+function extractFaceVector(sourceCanvas) {
+  const w = sourceCanvas.width;
+  const h = sourceCanvas.height;
+  const cropW = Math.max(24, Math.round(w * 0.54));
+  const cropH = Math.max(24, Math.round(h * 0.52));
+  const cropX = Math.max(0, Math.round((w - cropW) / 2));
+  const cropY = Math.max(0, Math.round(h * 0.20));
+
+  const normCanvas = document.createElement('canvas');
+  normCanvas.width = 16;
+  normCanvas.height = 16;
+  const nctx = normCanvas.getContext('2d');
+  nctx.drawImage(sourceCanvas, cropX, cropY, cropW, cropH, 0, 0, 16, 16);
+  const data = nctx.getImageData(0, 0, 16, 16).data;
+
+  const gray = [];
+  for (let i = 0; i < data.length; i += 4) {
+    gray.push(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+  }
+  const mean = gray.reduce((a, b) => a + b, 0) / gray.length;
+  const std = Math.sqrt(gray.reduce((a, b) => a + (b - mean) ** 2, 0) / gray.length) || 1;
+  return gray.map(v => (v - mean) / std);
+}
+
+function calcFaceSimilarity(vecA, vecB) {
+  if (!vecA || !vecB || vecA.length !== vecB.length) return 0;
+  let dot = 0, normA = 0, normB = 0;
+  for (let i = 0; i < vecA.length; i++) {
+    dot += vecA[i] * vecB[i];
+    normA += vecA[i] * vecA[i];
+    normB += vecB[i] * vecB[i];
+  }
+  if (!normA || !normB) return 0;
+  return dot / (Math.sqrt(normA) * Math.sqrt(normB));
+}
+
+const CHALLENGES = [
+  "Hadap lurus & tersenyum jelas ke kamera",
+  "Miringkan kepala sedikit ke KANAN & tatap kamera",
+  "Miringkan kepala sedikit ke KIRI & tatap kamera",
+  "Angkat dagu sedikit & buka mata lebar",
+  "Anggukkan kepala perlahan lalu tahan lurus"
+];
+
+function generateChallenge() {
+  const code = String(Math.floor(1000 + Math.random() * 9000));
+  const text = CHALLENGES[Math.floor(Math.random() * CHALLENGES.length)];
+  currentChallenge = { code, text };
+  $('challengeCodeDisplay').textContent = code;
+  $('livenessInstruction').textContent = text;
+}
+
+function checkEmployeeAndPin() {
+  const emp = $('employee').value;
+  const badge = $('deviceBindBadge');
+  badge.textContent = emp ? `Aktif: ${emp.split(',')[0]}` : 'Mode Multi-Pegawai Aktif';
+  badge.className = emp ? 'pill good' : 'pill';
+
+  if (!emp) {
+    $('pinHint').textContent = 'Pilih nama pegawai mana saja untuk mulai presensi.';
+    $('pinHint').style.color = 'var(--muted)';
+    return { hasEmployee: false, validPin: false, isNewPin: false };
+  }
+
+  const savedPins = pins();
+  const enteredPin = $('pin').value.trim();
+  const hasSavedPin = Boolean(savedPins[emp]);
+
+  if (!hasSavedPin) {
+    $('pinHint').textContent = `PIN "${emp}" belum dibuat: ketik 4-6 digit PIN pribadi lalu tekan Presensi Masuk/Pulang untuk menyimpan.`;
+    $('pinHint').style.color = 'var(--amber)';
+    const okNewPin = /^\d{4,6}$/.test(enteredPin);
+    return { hasEmployee: true, validPin: okNewPin, isNewPin: true };
+  } else {
+    const match = enteredPin === savedPins[emp];
+    if (match) {
+      $('pinHint').textContent = `PIN pribadi "${emp}" terverifikasi sah.`;
+      $('pinHint').style.color = 'var(--green)';
+    } else {
+      $('pinHint').textContent = `Masukkan 4-6 digit PIN pribadi untuk "${emp}".`;
+      $('pinHint').style.color = 'var(--muted)';
+    }
+    return { hasEmployee: true, validPin: match, isNewPin: false };
+  }
+}
+
+function getWitaParts(dateObj) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Makassar',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hour12: false
+  }).formatToParts(dateObj);
+  const map = {};
+  parts.forEach(p => { map[p.type] = p.value; });
+  return {
+    dateKey: `${map.year}-${map.month}-${map.day}`,
+    monthKey: `${map.year}-${map.month}`,
+    timeHM: `${map.hour}:${map.minute}`
+  };
+}
+
+function calcApprovedLeaveDays(empName, monthKey) {
+  const empLeaves = leaves().filter(l => l.name === empName && l.status === 'Disetujui');
+  let days = 0;
+  empLeaves.forEach(l => {
+    const s = new Date(l.startDate + 'T00:00:00');
+    const e = new Date(l.endDate + 'T00:00:00');
+    if (isNaN(s) || isNaN(e)) return;
+    for (let d = new Date(s); d <= e; d.setDate(d.getDate() + 1)) {
+      const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      if (ym === monthKey) days++;
+    }
+  });
+  return days;
+}
+
+function calcEmployeeStats(empName) {
+  const cfg = getOfficeConfig();
+  const targetDays = Math.max(1, Number(cfg.workDays) || 22);
+  const shiftIn = cfg.shiftIn || '07:30';
+  const nowParts = getWitaParts(new Date());
+
+  const inRecords = records().filter(r => {
+    if (r.name !== empName || r.kind !== 'Masuk') return false;
+    const p = r.iso ? getWitaParts(new Date(r.iso)) : null;
+    return p ? p.monthKey === nowParts.monthKey : true;
+  });
+
+  const dayMap = {};
+  inRecords.forEach(r => {
+    const p = r.iso ? getWitaParts(new Date(r.iso)) : { dateKey: r.local.split(',')[0], timeHM: '07:00' };
+    if (!dayMap[p.dateKey] || p.timeHM < dayMap[p.dateKey]) {
+      dayMap[p.dateKey] = p.timeHM;
+    }
+  });
+
+  const uniqueDates = Object.keys(dayMap);
+  const presentDays = uniqueDates.length;
+  let onTimeDays = 0;
+  let lateDays = 0;
+
+  uniqueDates.forEach(d => {
+    if (dayMap[d] <= shiftIn) onTimeDays++;
+    else lateDays++;
+  });
+
+  const leaveDays = calcApprovedLeaveDays(empName, nowParts.monthKey);
+  const pct = Math.min(100, Math.round((presentDays / targetDays) * 100));
+  return { presentDays, targetDays, onTimeDays, lateDays, leaveDays, pct };
+}
+
+function renderEmployeeAttendanceCard() {
+  const emp = $('employee').value;
+  const card = $('empAttendanceCard');
+  if (!emp) {
+    card.classList.add('hidden');
+    return;
+  }
+  card.classList.remove('hidden');
+  const st = calcEmployeeStats(emp);
+  const monthName = new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric', timeZone: 'Asia/Makassar' });
+
+  $('empMonthLabel').textContent = `Periode ${monthName}`;
+  $('empPctValue').textContent = `${st.pct}%`;
+  $('empPctBar').style.width = `${st.pct}%`;
+  $('empPctBar').style.background = st.pct >= 80 ? 'var(--green)' : (st.pct >= 50 ? 'var(--amber)' : 'var(--red)');
+  $('empPctValue').style.color = st.pct >= 80 ? 'var(--green)' : (st.pct >= 50 ? 'var(--amber)' : 'var(--red)');
+  $('empDaysRatio').textContent = `${st.presentDays} / ${st.targetDays} hr`;
+  $('empOnTimeCount').textContent = `${st.onTimeDays} hari`;
+  $('empLateCount').textContent = `${st.lateDays} hari`;
+  $('empLeaveCount').textContent = `${st.leaveDays} hari`;
+}
+
+/* Navigasi Tab */
+function showTab(t) {
+  $('staff').classList.toggle('hidden', t !== 'staff');
+  $('leave').classList.toggle('hidden', t !== 'leave');
+
+  $('tabStaff').classList.toggle('active', t === 'staff');
+  $('tabLeave').classList.toggle('active', t === 'leave');
+
+  if (t !== 'staff') stopCamera();
+  if (t === 'leave') {
+    const todayStr = getWitaParts(new Date()).dateKey;
+    if (!$('leaveStart').value) $('leaveStart').value = todayStr;
+    if (!$('leaveEnd').value) $('leaveEnd').value = todayStr;
+    if ($('employee').value && !$('leaveEmployee').value) {
+      $('leaveEmployee').value = $('employee').value;
+    }
+    checkLeavePinHint();
+    renderMyLeaveHistory();
+  }
+}
+
+/* Jam Real-Time WITA */
+function tick() {
+  const d = new Date();
+  $('clock').textContent = d.toLocaleTimeString('id-ID', { timeZone: 'Asia/Makassar', hour12: false }).replace(/\./g, ':');
+  $('today').textContent = d.toLocaleDateString('id-ID', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Makassar'
+  }) + ' • WITA';
+}
+setInterval(tick, 1000);
+tick();
+
+/* Render Daftar Pegawai & Jadwal */
+function renderNames() {
+  const empList = getEmployeeList();
+  const cfg = getOfficeConfig();
+  const currentEmp = $('employee').value;
+  const currentLeaveEmp = $('leaveEmployee').value;
+
+  const optionsHtml = '<option value="">-- Pilih Nama Pegawai --</option>' +
+    empList.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+
+  $('employee').innerHTML = optionsHtml;
+  $('leaveEmployee').innerHTML = optionsHtml;
+
+  if (currentEmp && empList.includes(currentEmp)) $('employee').value = currentEmp;
+  if (currentLeaveEmp && empList.includes(currentLeaveEmp)) $('leaveEmployee').value = currentLeaveEmp;
+
+  $('radiusBadge').textContent = `Batas Radius: ${cfg.radius} m`;
+  $('maxRadiusDisplay').textContent = `${cfg.radius} m`;
+  $('shiftInDisplay').textContent = `${cfg.shiftIn} WITA`;
+  $('shiftOutDisplay').textContent = `${cfg.shiftOut} WITA`;
+  checkEmployeeAndPin();
+  updateFaceProfileUI();
+  renderEmployeeAttendanceCard();
+  renderHistory();
+}
+
+function calcDistance(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = x => x * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+function checkLocation() {
+  if (!navigator.geolocation) {
+    setLoc('Perangkat atau browser Anda tidak mendukung fitur GPS.', 'error');
+    return;
+  }
+  const cfg = getOfficeConfig();
+  $('gpsPill').textContent = 'Memindai GPS...';
+  $('gpsPill').className = 'pill warn';
+  $('locStatusTitle').textContent = 'Mencari sinyal satelit GPS...';
+
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+    const dist = calcDistance(cfg.lat, cfg.lon, lat, lon);
+    const inside = dist <= cfg.radius;
+    currentLoc = { lat, lon, accuracy, distance: dist, inside };
+
+    $('distance').textContent = `${Math.round(dist)} m`;
+    $('accuracyDisplay').textContent = `±${Math.round(accuracy)} m`;
+    $('maxRadiusDisplay').textContent = `${cfg.radius} m`;
+    $('locCoordText').textContent = `Koordinat: ${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+
+    const dot = $('radarDot');
+    const ratio = Math.min(dist / Math.max(cfg.radius, 1), 1.45);
+    const maxPx = 28;
+    const offset = Math.min(ratio * 20, maxPx);
+    dot.style.transform = `translate(calc(-50% + ${offset}px), calc(-50% - ${offset * 0.4}px))`;
+    dot.className = 'radar-user ' + (inside ? 'inside' : 'outside');
+
+    if (inside) {
+      $('gpsPill').textContent = `Sah • Jarak ${Math.round(dist)} m`;
+      $('gpsPill').className = 'pill good';
+      $('locStatusTitle').textContent = 'Posisi Berada di Dalam Area Kantor';
+      setLoc(`Lokasi terverifikasi (${Math.round(dist)} meter dari titik kantor, batas maksimal ${cfg.radius} meter).`, 'good');
+    } else {
+      $('gpsPill').textContent = `Di Luar Radius (${Math.round(dist)} m)`;
+      $('gpsPill').className = 'pill bad';
+      $('locStatusTitle').textContent = 'Posisi Di Luar Jangkauan Presensi';
+      setLoc(`Anda berada ${Math.round(dist)} meter dari titik kantor (melebihi batas radius ${cfg.radius} meter). Presensi tidak diizinkan.`, 'error');
+    }
+    updateValidationState();
+  }, err => {
+    currentLoc = null;
+    $('gpsPill').textContent = 'GPS Gagal';
+    $('gpsPill').className = 'pill bad';
+    $('locStatusTitle').textContent = 'Gagal Membaca Lokasi';
+    setLoc(`Gagal mengakses GPS: ${err.message}. Pastikan izin lokasi aktif.`, 'error');
+    updateValidationState();
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+}
+
+function toggleAutoTrack() {
+  const btn = $('autoTrackBtn');
+  if (autoTrackTimer) {
+    clearInterval(autoTrackTimer);
+    autoTrackTimer = null;
+    btn.textContent = 'Auto-Cek: OFF';
+    btn.style.background = '#f4f7fb';
+    btn.style.color = 'var(--navy)';
+  } else {
+    checkLocation();
+    autoTrackTimer = setInterval(checkLocation, 8000);
+    btn.textContent = 'Auto-Cek: ON (8d)';
+    btn.style.background = 'var(--green-bg)';
+    btn.style.color = 'var(--green)';
+  }
+}
+
+function setLoc(msg, type) {
+  $('locMsg').textContent = msg;
+  $('locMsg').className = 'notice ' + (type || '');
+}
+
+function startFaceDetectionLoop() {
+  stopFaceDetectionLoop();
+  const video = $('video');
+  const statusEl = $('faceDetectStatus');
+
+  if ('FaceDetector' in window) {
+    const detector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 2 });
+    faceDetectTimer = setInterval(async () => {
+      if (!videoStream || video.readyState < 2) return;
+      try {
+        const faces = await detector.detect(video);
+        if (faces.length === 1) {
+          statusEl.textContent = '✓ 1 Wajah Terdeteksi Siap Dipindai';
+          statusEl.style.background = 'rgba(13, 122, 73, 0.9)';
+        } else if (faces.length > 1) {
+          statusEl.textContent = '🚫 Terdeteksi >1 wajah! Pastikan hanya 1 orang di kamera';
+          statusEl.style.background = 'rgba(190, 38, 38, 0.95)';
+        } else {
+          statusEl.textContent = 'Posisikan wajah Anda di dalam bingkai oval';
+          statusEl.style.background = 'rgba(15, 41, 74, 0.88)';
+        }
+      } catch {}
+    }, 600);
+  } else {
+    statusEl.textContent = 'Ikuti instruksi gestur di atas lalu ambil foto';
+  }
+}
+
+function stopFaceDetectionLoop() {
+  if (faceDetectTimer) {
+    clearInterval(faceDetectTimer);
+    faceDetectTimer = null;
+  }
+}
+
+async function startCamera() {
+  const emp = $('employee').value;
+  if (!emp) {
+    alert('Pilih nama pegawai terlebih dahulu sebelum membuka kamera scan wajah.');
+    return;
+  }
+  const auth = checkEmployeeAndPin();
+  if (!auth.validPin) {
+    alert('Masukkan 4-6 digit PIN pribadi yang valid terlebih dahulu sebelum membuka kamera.');
+    $('pin').focus();
+    return;
+  }
+  clearAccessDenied();
+
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert('Browser Anda tidak mendukung akses kamera langsung. Gunakan Google Chrome / Safari versi terbaru.');
+      return;
+    }
+    videoStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 960 } },
+      audio: false
+    });
+    generateChallenge();
+    const video = $('video');
+    video.srcObject = videoStream;
+    $('camPlaceholder').classList.add('hidden');
+    $('photoPreview').classList.add('hidden');
+    video.classList.remove('hidden');
+    $('faceGuide').classList.remove('hidden');
+
+    $('camControlsStart').classList.add('hidden');
+    $('camControlsRetake').classList.add('hidden');
+    $('camControlsLive').classList.remove('hidden');
+    $('camPill').textContent = 'Kamera Langsung Aktif';
+    $('camPill').className = 'pill warn';
+    startFaceDetectionLoop();
+  } catch (err) {
+    alert('Gagal membuka kamera depan (' + err.message + '). Pastikan izin kamera diizinkan pada browser.');
+  }
+}
+
+function stopCamera() {
+  stopFaceDetectionLoop();
+  if (videoStream) {
+    videoStream.getTracks().forEach(t => t.stop());
+    videoStream = null;
+  }
+  $('video').classList.add('hidden');
+  $('faceGuide').classList.add('hidden');
+  $('camControlsLive').classList.add('hidden');
+  if (!capturedPhotoData) {
+    $('camPlaceholder').classList.remove('hidden');
+    $('camControlsStart').classList.remove('hidden');
+    $('camPill').textContent = 'Belum Scan';
+    $('camPill').className = 'pill';
+  }
+}
+
+function captureFace() {
+  const video = $('video');
+  if (!video.videoWidth) return;
+
+  const testCanvas = $('detectCanvas');
+  testCanvas.width = 64;
+  testCanvas.height = 64;
+  const tctx = testCanvas.getContext('2d');
+  tctx.drawImage(video, 0, 0, 64, 64);
+  const pixels = tctx.getImageData(0, 0, 64, 64).data;
+  let totalLuma = 0;
+  for (let i = 0; i < pixels.length; i += 4) {
+    totalLuma += 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
+  }
+  const avgLuma = totalLuma / (64 * 64);
+  if (avgLuma < 25) {
+    alert('Kamera terlalu gelap atau tertutup! Pastikan wajah terlihat jelas di tempat terang.');
+    return;
+  }
+
+  const canvas = $('canvas');
+  const w = 600;
+  const h = Math.round((video.videoHeight / video.videoWidth) * w) || 800;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+
+  ctx.save();
+  ctx.translate(w, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(video, 0, 0, w, h);
+  ctx.restore();
+
+  const empName = $('employee').value;
+  const currentVec = extractFaceVector(canvas);
+  const fpMap = faceprints();
+
+  if (fpMap[empName]) {
+    const sim = calcFaceSimilarity(currentVec, fpMap[empName]);
+    const simPct = Math.round(sim * 100);
+    if (sim < 0.72) {
+      triggerAccessDenied(`Wajah tidak cocok dengan profil biometrik "${empName}" (kemiripan ${Math.max(0, simPct)}%, minimum 72%). Pastikan nama pegawai yang dipilih sesuai dengan orang yang sedang melakukan presensi.`);
+      return;
+    }
+  } else {
+    fpMap[empName] = currentVec;
+    put('kwgp_faceprints', fpMap);
+    updateFaceProfileUI();
+  }
+
+  applyAsnWatermark(ctx, w, h);
+  capturedPhotoData = canvas.toDataURL('image/jpeg', 0.82);
+  capturedAtMs = Date.now();
+
+  stopCamera();
+  showCapturedPhoto(capturedPhotoData);
+  startScanExpiryCountdown();
+}
+
+function startScanExpiryCountdown() {
+  clearInterval(scanExpiryTimer);
+  scanExpiryTimer = setInterval(() => {
+    if (!capturedPhotoData) {
+      clearInterval(scanExpiryTimer);
+      $('expiryChip').textContent = '⏱ Masa Berlaku Scan: 60 dtk';
+      return;
+    }
+    const elapsed = Math.floor((Date.now() - capturedAtMs) / 1000);
+    const remain = Math.max(0, 60 - elapsed);
+    $('expiryChip').textContent = `⏱ Sisa Waktu Kirim: ${remain} dtk`;
+    if (remain === 0) {
+      clearInterval(scanExpiryTimer);
+      capturedPhotoData = null;
+      $('photoPreview').classList.add('hidden');
+      $('camControlsRetake').classList.add('hidden');
+      $('camPlaceholder').classList.remove('hidden');
+      $('camControlsStart').classList.remove('hidden');
+      $('camPill').textContent = 'Scan Kedaluwarsa';
+      $('camPill').className = 'pill bad';
+      $('expiryChip').textContent = '⏱ Masa Berlaku Scan: 60 dtk';
+      updateValidationState();
+      alert('Hasil scan wajah kedaluwarsa (melebihi 60 detik). Silakan lakukan scan wajah ulang secara langsung.');
+    }
+  }, 1000);
+}
+
+function applyAsnWatermark(ctx, w, h) {
+  const barH = 128;
+  ctx.fillStyle = 'rgba(15, 41, 74, 0.88)';
+  ctx.fillRect(0, h - barH, w, barH);
+
+  ctx.fillStyle = '#d4a017';
+  ctx.fillRect(0, h - barH, w, 4);
+
+  const empName = $('employee').value || 'Pegawai Koperasi';
+  const nowStr = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }) + ' WITA';
+  const locStr = currentLoc
+    ? `GPS: ${currentLoc.lat.toFixed(6)}, ${currentLoc.lon.toFixed(6)} | Jarak: ${Math.round(currentLoc.distance)} m`
+    : 'GPS: Belum diverifikasi';
+  const secStr = `ID Perangkat: ${deviceId()} | Kode Gestur: #${currentChallenge.code}`;
+
+  ctx.fillStyle = '#ffd666';
+  ctx.font = 'bold 14px sans-serif';
+  ctx.fillText('E-PRESENSI BIOMETRIK LANGSUNG • KOPERASI WERDI GUNA PRAJA', 16, h - 100);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 16px sans-serif';
+  ctx.fillText(empName.slice(0, 42), 16, h - 76);
+
+  ctx.fillStyle = '#d8e4f2';
+  ctx.font = '13px sans-serif';
+  ctx.fillText(`Waktu : ${nowStr}`, 16, h - 54);
+  ctx.fillText(locStr, 16, h - 34);
+
+  ctx.fillStyle = '#7dd3fc';
+  ctx.font = 'bold 12px sans-serif';
+  ctx.fillText(secStr, 16, h - 14);
+}
+
+function showCapturedPhoto(dataUrl) {
+  $('camPlaceholder').classList.add('hidden');
+  $('video').classList.add('hidden');
+  $('faceGuide').classList.add('hidden');
+  const prev = $('photoPreview');
+  prev.src = dataUrl;
+  prev.classList.remove('hidden');
+
+  $('camControlsStart').classList.add('hidden');
+  $('camControlsLive').classList.add('hidden');
+  $('camControlsRetake').classList.remove('hidden');
+
+  $('camPill').textContent = `Wajah Terverifikasi (#${currentChallenge.code})`;
+  $('camPill').className = 'pill good';
+  updateValidationState();
+}
+
+function retakePhoto() {
+  clearInterval(scanExpiryTimer);
+  capturedPhotoData = null;
+  $('photoPreview').classList.add('hidden');
+  $('camControlsRetake').classList.add('hidden');
+  $('camPill').textContent = 'Belum Scan';
+  $('camPill').className = 'pill';
+  $('expiryChip').textContent = '⏱ Masa Berlaku Scan: 60 dtk';
+  updateValidationState();
+  startCamera();
+}
+
+function previewCurrentPhoto() {
+  if (capturedPhotoData) openModal(capturedPhotoData, `Bukti Scan Langsung (#${currentChallenge.code})`);
+}
+
+function updateValidationState() {
+  const auth = checkEmployeeAndPin();
+  const hasValidLoc = Boolean(currentLoc && currentLoc.inside);
+  const hasFace = Boolean(capturedPhotoData) && !faceBlockedForCurrentSession;
+
+  $('chkName').className = 'chk-item' + (auth.hasEmployee ? ' ok' : '');
+  $('chkPin').className = 'chk-item' + (auth.validPin ? ' ok' : '');
+  $('chkLoc').className = 'chk-item' + (hasValidLoc ? ' ok' : '');
+  $('chkFace').className = 'chk-item' + (hasFace ? ' ok' : '');
+
+  const ready = auth.hasEmployee && auth.validPin && hasValidLoc && hasFace;
+  $('inBtn').disabled = !ready;
+  $('outBtn').disabled = !ready;
+}
+
+$('employee').addEventListener('change', () => {
+  clearAccessDenied();
+  updateFaceProfileUI();
+  if (capturedPhotoData) {
+    clearInterval(scanExpiryTimer);
+    capturedPhotoData = null;
+    $('photoPreview').classList.add('hidden');
+    $('camControlsRetake').classList.add('hidden');
+    $('camPlaceholder').classList.remove('hidden');
+    $('camControlsStart').classList.remove('hidden');
+    $('camPill').textContent = 'Belum Scan';
+    $('camPill').className = 'pill';
+  }
+  stopCamera();
+  updateValidationState();
+  renderEmployeeAttendanceCard();
+  renderHistory();
+});
+
+$('pin').addEventListener('input', updateValidationState);
+
+/* Simpan Catatan Presensi */
+function record(kind) {
+  const name = $('employee').value;
+  if (!name) { alert('Silakan pilih nama pegawai terlebih dahulu.'); return; }
+
+  const auth = checkEmployeeAndPin();
+  if (!auth.validPin) { alert('PIN pribadi tidak valid. Presensi dibatalkan.'); return; }
+  if (!currentLoc || !currentLoc.inside) { alert('Presensi ditolak! Posisi Anda berada di luar radius kantor.'); return; }
+  if (!capturedPhotoData) { alert('Silakan lakukan scan foto wajah langsung terlebih dahulu.'); return; }
+
+  if (auth.isNewPin) {
+    const p = pins();
+    p[name] = $('pin').value.trim();
+    put('kwgp_pins', p);
+  }
+
+  const now = new Date();
+  const witaNow = getWitaParts(now);
+  const cfg = getOfficeConfig();
+  const statusKet = kind === 'Masuk' ? (witaNow.timeHM <= cfg.shiftIn ? 'Tepat Waktu' : 'Terlambat') : 'Pulang';
+
+  const entry = {
+    id: 'PRS-' + Date.now().toString(36).toUpperCase(),
+    name,
+    kind,
+    status: statusKet,
+    date: witaNow.dateKey,
+    ts: now.toISOString(),
+    iso: now.toISOString(),
+    local: now.toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }) + ' WITA',
+    distance: Math.round(currentLoc.distance),
+    lat: currentLoc.lat,
+    lon: currentLoc.lon,
+    accuracy: Math.round(currentLoc.accuracy),
+    deviceId: deviceId(),
+    challengeCode: currentChallenge.code,
+    photo: capturedPhotoData
+  };
+
+  const arr = records();
+  arr.push(entry);
+  if (arr.length > 60) arr.splice(0, arr.length - 60);
+  put('kwgp_records', arr);
+
+  renderEmployeeAttendanceCard();
+  renderHistory();
+  broadcastSync('new_record', entry);
+  postToAdminServer({ action: 'add_record', data: entry });
+  const syncNote = getServerUrl() ? '\nData presensi langsung terkirim ke Panel Admin Kantor.' : '\n(Mode Lokal: hubungkan kode server agar terkirim ke Admin).';
+  alert(`Presensi ${kind} (${statusKet}) atas nama ${name} berhasil dicatat.${syncNote}`);
+
+  clearInterval(scanExpiryTimer);
+  capturedPhotoData = null;
+  $('photoPreview').classList.add('hidden');
+  $('camControlsRetake').classList.add('hidden');
+  $('camPlaceholder').classList.remove('hidden');
+  $('camControlsStart').classList.remove('hidden');
+  $('camPill').textContent = 'Belum Scan';
+  $('camPill').className = 'pill';
+  $('expiryChip').textContent = '⏱ Masa Berlaku Scan: 60 dtk';
+  updateValidationState();
+}
+
+function renderHistory() {
+  const n = $('employee').value;
+  if (!n) {
+    $('myHistory').textContent = 'Pilih nama pegawai untuk melihat riwayat presensi.';
+    return;
+  }
+  const list = records().filter(x => x.name === n).slice(-10).reverse();
+  if (!list.length) {
+    $('myHistory').textContent = 'Belum ada catatan presensi untuk pegawai ini pada perangkat ini.';
+    return;
+  }
+  $('myHistory').innerHTML = list.map(x => `
+    <div class="hist-item">
+      ${x.photo ? `<img class="hist-thumb" src="${x.photo}" alt="Foto" onclick="openModal('${x.photo}', '${esc(x.name)} - ${esc(x.kind)} (${esc(x.local)})')">` : ''}
+      <div class="hist-info">
+        <div class="hist-title">Presensi ${esc(x.kind)} • <span style="color:var(--green)">Jarak ${x.distance} m</span></div>
+        <div class="hist-meta">${esc(x.local)} WITA ${x.status ? `• <strong>${esc(x.status)}</strong>` : ''}</div>
+        <div class="hist-meta">Kode Gestur: #${esc(x.challengeCode || '-')} • Perangkat: ${esc(x.deviceId || '-')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function exportMyCSV() {
+  const emp = $('employee').value;
+  if (!emp) {
+    alert('Pilih nama pegawai terlebih dahulu untuk mengunduh rekap.');
+    return;
+  }
+  const st = calcEmployeeStats(emp);
+  const myRecs = records().filter(r => r.name === emp);
+  const myLeaves = leaves().filter(l => l.name === emp);
+
+  const rows = [
+    ['REKAP KEHADIRAN PEGAWAI - KOPERASI WERDI GUNA PRAJA'],
+    ['Nama Pegawai', emp],
+    ['Hari Hadir', st.presentDays],
+    ['Target Hari Kerja', st.targetDays],
+    ['Tepat Waktu', st.onTimeDays],
+    ['Terlambat', st.lateDays],
+    ['Izin/Sakit Disetujui (Hari)', st.leaveDays],
+    ['Persentase Kehadiran', st.pct + '%'],
+    [],
+    ['RIWAYAT PRESENSI HARIAN'],
+    ['Waktu WITA', 'Jenis', 'Status', 'Jarak Radius (m)', 'Kode Gestur', 'ID Perangkat'],
+    ...myRecs.map(x => [x.local, x.kind, x.status || '-', x.distance, x.challengeCode || '-', x.deviceId || '-']),
+    [],
+    ['RIWAYAT PENGAJUAN IZIN & SAKIT'],
+    ['ID Pengajuan', 'Jenis', 'Tanggal Mulai', 'Tanggal Selesai', 'Alasan', 'Status'],
+    ...myLeaves.map(l => [l.id, l.type, l.startDate, l.endDate, l.reason, l.status])
+  ];
+
+  const csv = '\ufeff' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Rekap_Presensi_${emp.replace(/[^a-zA-Z0-9]/g, '_')}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* =========================================================
+   MODUL PENGAJUAN IZIN & SAKIT
+   ========================================================= */
+$('leaveEmployee').addEventListener('change', () => {
+  checkLeavePinHint();
+  renderMyLeaveHistory();
+});
+
+function checkLeavePinHint() {
+  const emp = $('leaveEmployee').value;
+  const savedPins = pins();
+  if (!emp) {
+    $('leavePinHint').textContent = 'Pilih nama pegawai untuk verifikasi PIN.';
+    $('leavePinHint').style.color = 'var(--muted)';
+    return;
+  }
+  if (!savedPins[emp]) {
+    $('leavePinHint').textContent = 'PIN baru akan dibuat otomatis (4-6 digit) saat pengajuan dikirim.';
+    $('leavePinHint').style.color = 'var(--amber)';
+  } else {
+    $('leavePinHint').textContent = 'Masukkan 4-6 digit PIN pribadi Anda yang terdaftar.';
+    $('leavePinHint').style.color = 'var(--muted)';
+  }
+}
+
+function handleLeaveProof(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = $('canvas');
+      const maxW = 700;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      leaveProofData = canvas.toDataURL('image/jpeg', 0.78);
+      const prev = $('leaveProofPreview');
+      prev.src = leaveProofData;
+      prev.classList.remove('hidden');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function submitLeave() {
+  const name = $('leaveEmployee').value;
+  const enteredPin = $('leavePin').value.trim();
+  const type = $('leaveType').value;
+  const startDate = $('leaveStart').value;
+  const endDate = $('leaveEnd').value;
+  const reason = $('leaveReason').value.trim();
+
+  if (!name) { alert('Silakan pilih nama pegawai terlebih dahulu.'); return; }
+
+  const savedPins = pins();
+  if (!savedPins[name]) {
+    if (!/^\d{4,6}$/.test(enteredPin)) {
+      alert('Buat PIN pribadi 4-6 digit angka terlebih dahulu.');
+      return;
+    }
+    savedPins[name] = enteredPin;
+    put('kwgp_pins', savedPins);
+  } else if (enteredPin !== savedPins[name]) {
+    alert('PIN pribadi salah! Pengajuan izin/sakit ditolak.');
+    return;
+  }
+
+  if (!startDate || !endDate || endDate < startDate) {
+    alert('Periksa kembali tanggal mulai dan tanggal selesai izin/sakit.');
+    return;
+  }
+  if (!reason) {
+    alert('Tuliskan alasan atau keterangan izin/sakit dengan jelas.');
+    return;
+  }
+  if (type === 'Sakit' && !leaveProofData) {
+    if (!confirm('Anda belum melampirkan foto surat keterangan dokter/bukti sakit. Tetap kirim pengajuan?')) return;
+  }
+
+  const now = new Date();
+  const item = {
+    id: 'IZN-' + Date.now().toString(36).toUpperCase(),
+    name,
+    type,
+    startDate,
+    endDate,
+    reason,
+    proof: leaveProofData || null,
+    status: 'Terkirim (Menunggu Verifikasi)',
+    submittedAt: now.toLocaleString('id-ID', { timeZone: 'Asia/Makassar' }) + ' WITA',
+    deviceId: deviceId()
+  };
+
+  const arr = leaves();
+  arr.push(item);
+  if (arr.length > 40) arr.splice(0, arr.length - 40);
+  put('kwgp_leaves', arr);
+
+  $('leaveReason').value = '';
+  leaveProofData = null;
+  $('leaveProofPreview').classList.add('hidden');
+  $('leaveProofInput').value = '';
+
+  renderMyLeaveHistory();
+  broadcastSync('new_leave', item);
+  postToAdminServer({ action: 'add_leave', data: item });
+  const syncNote = getServerUrl() ? '\nPengajuan langsung masuk ke Panel Admin untuk persetujuan.' : '\n(Mode Lokal: hubungkan kode server agar terkirim ke Admin).';
+  alert(`Pengajuan ${type} atas nama ${name} (${startDate} s/d ${endDate}) berhasil dicatat.${syncNote}`);
+}
+
+function renderMyLeaveHistory() {
+  const n = $('leaveEmployee').value;
+  if (!n) {
+    $('myLeaveHistory').textContent = 'Pilih nama pegawai untuk melihat status pengajuan izin/sakit.';
+    return;
+  }
+  const list = leaves().filter(x => x.name === n).slice().reverse();
+  if (!list.length) {
+    $('myLeaveHistory').textContent = 'Belum ada riwayat pengajuan izin/sakit untuk pegawai ini.';
+    return;
+  }
+  $('myLeaveHistory').innerHTML = list.map(x => {
+    const pillCls = x.status === 'Disetujui' ? 'good' : (x.status === 'Ditolak' ? 'bad' : 'warn');
+    return `
+      <div class="hist-item">
+        ${x.proof ? `<img class="hist-thumb" src="${x.proof}" alt="Bukti" onclick="openModal('${x.proof}', 'Bukti ${esc(x.type)} - ${esc(x.name)}')">` : '<div class="hist-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px">📄</div>'}
+        <div class="hist-info">
+          <div class="hist-title">${esc(x.type)} • <span class="pill ${pillCls}">${esc(x.status)}</span></div>
+          <div class="hist-meta">Tanggal: <strong>${esc(x.startDate)}</strong> s/d <strong>${esc(x.endDate)}</strong></div>
+          <div class="hist-meta">Alasan: ${esc(x.reason)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* Modal Foto */
+function openModal(src, caption) {
+  $('modalImg').src = src;
+  $('modalCaption').textContent = caption || 'Bukti Lampiran';
+  $('photoModal').classList.remove('hidden');
+}
+function closeModal() {
+  $('photoModal').classList.add('hidden');
+}
+
+
+function confirmResetFromStart() {
+  if (!confirm('Ulangi absensi pegawai dari awal? Seluruh riwayat presensi, pengajuan izin/sakit, dan profil scan wajah pada perangkat ini akan dikosongkan.')) return;
+  resetEmployeeAttendanceFromStart({ scope: 'all', notifyAdmin: true });
+  alert('Absensi pegawai telah diulang dari awal.');
+}
+
+
+const KWGP_CHANNEL_NAME = 'kwgp_epresensi_sync_v1';
+let kwgpChannel = null;
+try {
+  if ('BroadcastChannel' in window) {
+    kwgpChannel = new BroadcastChannel(KWGP_CHANNEL_NAME);
+  }
+} catch {}
+function broadcastSync(type, data) {
+  try {
+    if (kwgpChannel) kwgpChannel.postMessage({ type, data, at: Date.now() });
+  } catch {}
+}
+
+/* Init */
+checkUrlServerParam();
+deviceId();
+renderNames();
+syncEmployeeFromServer(false);
+setInterval(() => {
+  if (getServerUrl()) {
+    flushSyncQueue();
+    syncEmployeeFromServer(false);
+  }
+}, 5000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && getServerUrl()) {
+    flushSyncQueue();
+    syncEmployeeFromServer(false);
+  }
+});
+</script>
+</body>
+</html>
